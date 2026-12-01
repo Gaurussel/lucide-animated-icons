@@ -1,14 +1,11 @@
 import { motion } from "motion/react";
 import { createAnimatedIcon } from "../createAnimatedIcon.tsx";
-import { pivot, pose, snap, springy } from "../helpers.ts";
+import { pivot, pose, springy } from "../helpers.ts";
 
-const twist = pose(
-	{ rotate: [0, 6, -48, 0] },
-	{ duration: 0.7, times: [0, 0.12, 0.3, 1], ease: ["easeInOut", snap, springy] },
-);
+const twist = pose({ rotate: [0, -32, 0] }, { duration: 0.72, times: [0, 0.34, 1], ease: ["easeInOut", springy] });
 const turn = pose(
-	{ rotate: [0, 0, -360] },
-	{ duration: 0.7, delay: 0.05, times: [0, 0.2, 1], ease: ["easeInOut", springy], reset: true },
+	{ rotate: [0, -40, 0] },
+	{ duration: 0.72, delay: 0.06, times: [0, 0.34, 1], ease: ["easeInOut", springy] },
 );
 
 export default createAnimatedIcon({

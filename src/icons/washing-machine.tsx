@@ -1,19 +1,19 @@
 import { motion } from "motion/react";
 import { createAnimatedIcon } from "../createAnimatedIcon.tsx";
-import { centered, pivot, pose, ring, snap, springy } from "../helpers.ts";
+import { centered, pivot, pose, springy } from "../helpers.ts";
 
-const knob = pose({ x: [0, 1.2, 0] }, { duration: 0.5, times: [0, 0.3, 1], ease: [snap, springy] });
+const knob = pose({ x: [0, 1.2, 0] }, { duration: 0.68, times: [0, 0.3, 1], ease: ["easeInOut", springy] });
 const lamp = pose(
-	{ scale: [1, 1, 2.2, 1] },
-	{ duration: 0.6, times: [0, 0.15, 0.3, 1], ease: ["easeInOut", snap, springy] },
+	{ scale: [1, 1.3, 1] },
+	{ duration: 0.68, delay: 0.06, times: [0, 0.3, 1], ease: ["easeInOut", springy] },
 );
 const spin = pose(
-	{ rotate: [0, 0, 720] },
-	{ duration: 0.72, times: [0, 0.15, 1], ease: ["easeInOut", springy], reset: true },
+	{ rotate: [0, 36, 0] },
+	{ duration: 0.72, delay: 0.05, times: [0, 0.32, 1], ease: ["easeInOut", springy] },
 );
 const rattle = pose(
-	{ rotate: [0, 0, -3.6, 0] },
-	{ duration: 0.72, times: [0, 0.25, 0.32, 1], ease: ["easeInOut", snap, ring] },
+	{ rotate: [0, -3, 0] },
+	{ duration: 0.72, delay: 0.08, times: [0, 0.32, 1], ease: ["easeInOut", springy] },
 );
 
 export default createAnimatedIcon({

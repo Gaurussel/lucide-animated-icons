@@ -1,15 +1,15 @@
 import { motion } from "motion/react";
 import { createAnimatedIcon } from "../createAnimatedIcon.tsx";
-import { pivot, pose, ring, snap, springy } from "../helpers.ts";
+import { pivot, pose, springy } from "../helpers.ts";
 
-const press = pose({ y: [0, 1.2, 0] }, { duration: 0.5, times: [0, 0.3, 1], ease: [snap, springy] });
+const press = pose({ y: [0, 1.2, 0] }, { duration: 0.68, times: [0, 0.3, 1], ease: ["easeInOut", springy] });
 const tick = pose(
-	{ rotate: [0, 0, 360] },
-	{ duration: 0.75, times: [0, 0.12, 1], ease: ["easeInOut", springy], reset: true },
+	{ rotate: [0, 36, 0] },
+	{ duration: 0.72, delay: 0.06, times: [0, 0.32, 1], ease: ["easeInOut", springy] },
 );
 const alarm = pose(
-	{ y: [0, -1.2, 0], rotate: [0, -9.6, 0] },
-	{ duration: 0.75, times: [0, 0.12, 1], ease: [snap, ring] },
+	{ y: [0, -1, 0], rotate: [0, -6, 0] },
+	{ duration: 0.72, delay: 0.04, times: [0, 0.32, 1], ease: ["easeInOut", springy] },
 );
 
 export default createAnimatedIcon({

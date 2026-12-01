@@ -3,8 +3,8 @@ import { createAnimatedIcon } from "../createAnimatedIcon.tsx";
 import { pivot, pose, snap, springy } from "../helpers.ts";
 
 const turn = pose(
-	{ rotate: [0, -30, 360], scale: [1, 1.12, 1] },
-	{ duration: 0.72, times: [0, 0.18, 1], ease: ["easeInOut", springy], reset: true },
+	{ rotate: [0, 30, 0], scale: [1, 1.08, 1] },
+	{ duration: 0.72, times: [0, 0.32, 1], ease: ["easeInOut", springy] },
 );
 const open = (direction: number) =>
 	pose({ y: [0, 2 * direction, 0] }, { duration: 0.72, times: [0, 0.25, 1], ease: [snap, springy] });

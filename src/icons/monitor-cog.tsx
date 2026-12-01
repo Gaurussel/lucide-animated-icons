@@ -6,10 +6,7 @@ const screen = pose(
 	{ y: [0, -3, 0.3, 0], rotate: [0, -4.8, 0, 0] },
 	{ duration: 0.7, times: [0, 0.28, 0.42, 1], ease: [snap, "easeIn", springy] },
 );
-const cog = pose(
-	{ rotate: [0, -30, 360] },
-	{ duration: 0.75, times: [0, 0.18, 1], ease: ["easeInOut", springy], reset: true },
-);
+const cog = pose({ rotate: [0, 30, 0] }, { duration: 0.72, times: [0, 0.32, 1], ease: ["easeInOut", springy] });
 
 export default createAnimatedIcon({
 	name: "monitor-cog",

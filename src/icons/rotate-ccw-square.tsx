@@ -1,14 +1,11 @@
 import { motion } from "motion/react";
 import { createAnimatedIcon } from "../createAnimatedIcon.tsx";
-import { pivot, pose, ring, snap, springy } from "../helpers.ts";
+import { pivot, pose, springy } from "../helpers.ts";
 
-const whip = pose(
-	{ rotate: [0, 25, -360] },
-	{ duration: 0.65, times: [0, 0.15, 1], ease: ["easeInOut", springy], reset: true },
-);
+const whip = pose({ rotate: [0, -36, 0] }, { duration: 0.72, times: [0, 0.34, 1], ease: ["easeInOut", springy] });
 const tug = pose(
-	{ rotate: [0, 0, -8.4, 0] },
-	{ duration: 0.75, times: [0, 0.2, 0.32, 1], ease: ["easeInOut", snap, ring] },
+	{ rotate: [0, -8, 0] },
+	{ duration: 0.72, delay: 0.06, times: [0, 0.34, 1], ease: ["easeInOut", springy] },
 );
 
 export default createAnimatedIcon({

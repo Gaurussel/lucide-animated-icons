@@ -1,9 +1,9 @@
 import { motion } from "motion/react";
 import { createAnimatedIcon } from "../createAnimatedIcon.tsx";
-import { pose, snap, springy } from "../helpers.ts";
+import { pose, springy } from "../helpers.ts";
 
 const knob = (direction: number, delay: number) =>
-	pose({ x: [0, 8 * direction, 0] }, { duration: 0.65, delay, times: [0, 0.3, 1], ease: [snap, springy] });
+	pose({ x: [0, 3.5 * direction, 0] }, { duration: 0.68, delay, times: [0, 0.32, 1], ease: ["easeInOut", springy] });
 
 export default createAnimatedIcon({
 	name: "settings-2",

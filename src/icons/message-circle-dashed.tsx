@@ -1,14 +1,14 @@
 import { motion } from "motion/react";
 import { createAnimatedIcon } from "../createAnimatedIcon.tsx";
-import { pivot, pose, snap, springy } from "../helpers.ts";
+import { pivot, pose, springy } from "../helpers.ts";
 
 const talk = pose(
-	{ y: [0, -1.8, 0], rotate: [0, -6, 0], scale: [1, 1.06, 1] },
-	{ duration: 0.7, times: [0, 0.25, 1], ease: [snap, springy] },
+	{ y: [0, -1.6, 0], rotate: [0, -5, 0], scale: [1, 1.05, 1] },
+	{ duration: 0.72, times: [0, 0.3, 1], ease: ["easeInOut", springy] },
 );
 const orbit = pose(
-	{ rotate: [0, -30, 360] },
-	{ duration: 0.75, times: [0, 0.18, 1], ease: ["easeInOut", springy], reset: true },
+	{ rotate: [0, 26, 0] },
+	{ duration: 0.72, delay: 0.05, times: [0, 0.32, 1], ease: ["easeInOut", springy] },
 );
 
 export default createAnimatedIcon({

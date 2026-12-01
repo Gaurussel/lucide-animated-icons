@@ -1,14 +1,14 @@
 import { motion } from "motion/react";
 import { createAnimatedIcon } from "../createAnimatedIcon.tsx";
-import { pivot, pose, ring, snap, springy } from "../helpers.ts";
+import { pivot, pose, springy } from "../helpers.ts";
 
-const sweep = pose(
-	{ rotate: [0, -30, 360] },
-	{ duration: 0.75, times: [0, 0.18, 1], ease: ["easeInOut", springy], reset: true },
+const sweep = pose({ rotate: [0, 36, 0] }, { duration: 0.72, times: [0, 0.32, 1], ease: ["easeInOut", springy] });
+
+const alarm = pose({ rotate: [0, -6, 0] }, { duration: 0.72, times: [0, 0.28, 1], ease: ["easeInOut", springy] });
+const bang = pose(
+	{ y: [0, -2, 0] },
+	{ duration: 0.68, delay: 0.06, times: [0, 0.32, 1], ease: ["easeInOut", springy] },
 );
-
-const alarm = pose({ rotate: [0, -8.4, 0] }, { duration: 0.75, times: [0, 0.12, 1], ease: [snap, ring] });
-const bang = pose({ y: [0, -2.4, 0] }, { duration: 0.6, times: [0, 0.3, 1], ease: [snap, springy] });
 
 export default createAnimatedIcon({
 	name: "clock-alert",

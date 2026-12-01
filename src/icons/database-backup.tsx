@@ -1,12 +1,12 @@
 import { motion } from "motion/react";
 import { createAnimatedIcon } from "../createAnimatedIcon.tsx";
-import { pivot, pose, snap, springy } from "../helpers.ts";
+import { pivot, pose, springy } from "../helpers.ts";
 
-const lid = pose({ y: [0, -1.8, 0] }, { duration: 0.65, times: [0, 0.3, 1], ease: [snap, springy] });
-const rewind = pose(
-	{ rotate: [0, 30, -360] },
-	{ duration: 0.75, times: [0, 0.18, 1], ease: ["easeInOut", springy], reset: true },
+const lid = pose(
+	{ y: [0, -1.6, 0] },
+	{ duration: 0.72, delay: 0.05, times: [0, 0.32, 1], ease: ["easeInOut", springy] },
 );
+const rewind = pose({ rotate: [0, -40, 0] }, { duration: 0.72, times: [0, 0.34, 1], ease: ["easeInOut", springy] });
 
 export default createAnimatedIcon({
 	name: "database-backup",

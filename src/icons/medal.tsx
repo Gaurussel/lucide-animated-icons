@@ -1,18 +1,15 @@
 import { motion } from "motion/react";
 import { createAnimatedIcon } from "../createAnimatedIcon.tsx";
-import { pivot, pose, ring, snap, springy } from "../helpers.ts";
+import { pivot, pose, springy } from "../helpers.ts";
 
-const sway = pose(
-	{ rotate: [0, 3.6, -9.6, 0] },
-	{ duration: 0.75, times: [0, 0.12, 0.28, 1], ease: ["easeInOut", snap, ring] },
-);
+const sway = pose({ rotate: [0, -8, 0] }, { duration: 0.72, times: [0, 0.3, 1], ease: ["easeInOut", springy] });
 const lag = pose(
-	{ rotate: [0, 0, 10.8, 0] },
-	{ duration: 0.75, times: [0, 0.2, 0.38, 1], ease: ["easeInOut", snap, ring] },
+	{ rotate: [0, 9, 0] },
+	{ duration: 0.72, delay: 0.06, times: [0, 0.34, 1], ease: ["easeInOut", springy] },
 );
-const flip = pose(
-	{ scaleX: [1, 1, -0.2, 1] },
-	{ duration: 0.75, times: [0, 0.2, 0.42, 1], ease: ["easeInOut", "easeInOut", springy] },
+const turn = pose(
+	{ scaleX: [1, 0.84, 1] },
+	{ duration: 0.72, delay: 0.06, times: [0, 0.36, 1], ease: ["easeInOut", springy] },
 );
 
 export default createAnimatedIcon({
@@ -24,7 +21,7 @@ export default createAnimatedIcon({
 			<path d="m13 12 5.88-9.8" />
 			<path d="M8 7h8" />
 			<motion.g {...part(lag)} style={pivot(12, 12)}>
-				<motion.g {...part(flip)} style={pivot(12, 17)}>
+				<motion.g {...part(turn)} style={pivot(12, 17)}>
 					<circle cx="12" cy="17" r="5" />
 					<path d="M12 18v-2h-.5" />
 				</motion.g>

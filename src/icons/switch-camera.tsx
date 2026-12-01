@@ -1,12 +1,12 @@
 import { motion } from "motion/react";
 import { createAnimatedIcon } from "../createAnimatedIcon.tsx";
-import { centered, pose, snap, springy } from "../helpers.ts";
+import { centered, pose, springy } from "../helpers.ts";
 
 const swap = (direction: number) =>
-	pose({ x: [0, 4 * direction, 0] }, { duration: 0.68, times: [0, 0.3, 1], ease: [snap, springy] });
+	pose({ x: [0, 3 * direction, 0] }, { duration: 0.7, times: [0, 0.32, 1], ease: ["easeInOut", springy] });
 const lens = pose(
-	{ rotate: [0, 0, 360], scale: [1, 0.76, 1] },
-	{ duration: 0.7, times: [0, 0.2, 1], ease: ["easeInOut", springy], reset: true },
+	{ scale: [1, 0.86, 1] },
+	{ duration: 0.7, delay: 0.05, times: [0, 0.32, 1], ease: ["easeInOut", springy] },
 );
 
 export default createAnimatedIcon({

@@ -2,13 +2,10 @@ import { motion } from "motion/react";
 import { createAnimatedIcon } from "../createAnimatedIcon.tsx";
 import { pivot, pose, redraw, springy } from "../helpers.ts";
 
-const sweep = pose(
-	{ rotate: [0, -30, 360] },
-	{ duration: 0.75, times: [0, 0.18, 1], ease: ["easeInOut", springy], reset: true },
-);
+const sweep = pose({ rotate: [0, 36, 0] }, { duration: 0.72, times: [0, 0.32, 1], ease: ["easeInOut", springy] });
 const trail = pose(
-	{ rotate: [0, 0, 360] },
-	{ duration: 0.75, delay: 0.08, times: [0, 0.15, 1], ease: ["easeInOut", springy], reset: true },
+	{ rotate: [0, 18, 0] },
+	{ duration: 0.72, delay: 0.06, times: [0, 0.32, 1], ease: ["easeInOut", springy] },
 );
 
 export default createAnimatedIcon({

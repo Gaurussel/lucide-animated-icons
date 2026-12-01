@@ -3,10 +3,10 @@ import { createAnimatedIcon } from "../createAnimatedIcon.tsx";
 import { centered, pose, redraw, springy } from "../helpers.ts";
 
 const spin = pose(
-	{ rotate: [0, -30, 360], scale: [1, 0.88, 1] },
-	{ duration: 0.75, times: [0, 0.2, 1], ease: ["easeInOut", springy], reset: true },
+	{ rotate: [0, 28, 0], scale: [1, 0.94, 1] },
+	{ duration: 0.72, times: [0, 0.32, 1], ease: ["easeInOut", springy] },
 );
-const seg = (index: number) => redraw(0.3 + index * 0.04, 0.25);
+const seg = (index: number) => redraw(0.14 + index * 0.035, 0.3);
 
 export default createAnimatedIcon({
 	name: "circle-dashed",

@@ -1,12 +1,15 @@
 import { motion } from "motion/react";
 import { createAnimatedIcon } from "../createAnimatedIcon.tsx";
-import { pivot, pose, ring, snap, springy } from "../helpers.ts";
+import { pivot, pose, springy } from "../helpers.ts";
 
 const toss = pose(
-	{ y: [0, 0.6, -3.6, 0], scaleX: [1, 1, -0.2, 1] },
-	{ duration: 0.75, times: [0, 0.1, 0.35, 1], ease: ["easeInOut", snap, springy] },
+	{ y: [0, -2, 0], scaleX: [1, 0.84, 1] },
+	{ duration: 0.72, times: [0, 0.32, 1], ease: ["easeInOut", springy] },
 );
-const lag = pose({ y: [0, 0, 1.2, 0] }, { duration: 0.75, times: [0, 0.3, 0.42, 1], ease: ["easeInOut", snap, ring] });
+const lag = pose(
+	{ y: [0, 0.9, 0] },
+	{ duration: 0.72, delay: 0.06, times: [0, 0.34, 1], ease: ["easeInOut", springy] },
+);
 
 export default createAnimatedIcon({
 	name: "indian-rupee",

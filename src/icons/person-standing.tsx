@@ -1,11 +1,16 @@
 import { motion } from "motion/react";
 import { createAnimatedIcon } from "../createAnimatedIcon.tsx";
-import { pivot, pose, snap, springy } from "../helpers.ts";
+import { pivot, pose, springy } from "../helpers.ts";
 
-const timing = { duration: 0.7, times: [0, 0.3, 1], ease: [snap, springy] };
-const jump = pose({ y: [0, -2.4, 0] }, timing);
-const arms = pose({ scaleY: [1, -0.5, 1] }, timing);
-const legs = pose({ scaleX: [1, 1.36, 1] }, timing);
+const jump = pose({ y: [0, -2, 0] }, { duration: 0.7, times: [0, 0.32, 1], ease: ["easeInOut", springy] });
+const arms = pose(
+	{ scaleY: [1, 0.85, 1] },
+	{ duration: 0.7, delay: 0.04, times: [0, 0.34, 1], ease: ["easeInOut", springy] },
+);
+const legs = pose(
+	{ scaleX: [1, 1.12, 1] },
+	{ duration: 0.7, delay: 0.04, times: [0, 0.34, 1], ease: ["easeInOut", springy] },
+);
 
 export default createAnimatedIcon({
 	name: "person-standing",

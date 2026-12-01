@@ -5,10 +5,7 @@ import { pivot, pose, snap, springy } from "../helpers.ts";
 const head = pose({ y: [0, -2.4, 0] }, { duration: 0.7, times: [0, 0.25, 1], ease: [snap, springy] });
 const shoulders = pose({ y: [0, -0.9, 0] }, { duration: 0.7, delay: 0.04, times: [0, 0.25, 1], ease: [snap, springy] });
 
-const turn = pose(
-	{ rotate: [0, -30, 360] },
-	{ duration: 0.75, times: [0, 0.18, 1], ease: ["easeInOut", springy], reset: true },
-);
+const turn = pose({ rotate: [0, 30, 0] }, { duration: 0.72, times: [0, 0.32, 1], ease: ["easeInOut", springy] });
 
 export default createAnimatedIcon({
 	name: "user-cog",

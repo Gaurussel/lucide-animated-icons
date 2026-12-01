@@ -1,11 +1,11 @@
 import { motion } from "motion/react";
 import { createAnimatedIcon } from "../createAnimatedIcon.tsx";
-import { pivot, pose, ring, snap } from "../helpers.ts";
+import { pivot, pose, springy } from "../helpers.ts";
 
-const needle = pose({ rotate: [0, -66, 0] }, { duration: 0.75, times: [0, 0.3, 1], ease: [snap, ring] });
+const needle = pose({ rotate: [0, -32, 0] }, { duration: 0.72, times: [0, 0.32, 1], ease: ["easeInOut", springy] });
 const dial = pose(
-	{ rotate: [0, 24, 0], scale: [1, 0.91, 1] },
-	{ duration: 0.75, times: [0, 0.3, 1], ease: [snap, ring] },
+	{ rotate: [0, 12, 0], scale: [1, 0.94, 1] },
+	{ duration: 0.72, delay: 0.05, times: [0, 0.32, 1], ease: ["easeInOut", springy] },
 );
 
 export default createAnimatedIcon({

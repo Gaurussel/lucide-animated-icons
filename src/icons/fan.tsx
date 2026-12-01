@@ -1,12 +1,12 @@
 import { motion } from "motion/react";
 import { createAnimatedIcon } from "../createAnimatedIcon.tsx";
-import { centered, pivot, pose, snap, springy } from "../helpers.ts";
+import { centered, pivot, pose, springy } from "../helpers.ts";
 
-const blow = pose(
-	{ rotate: [0, -30, 720] },
-	{ duration: 0.75, times: [0, 0.15, 1], ease: ["easeInOut", springy], reset: true },
+const blow = pose({ rotate: [0, 40, 0] }, { duration: 0.72, times: [0, 0.32, 1], ease: ["easeInOut", springy] });
+const hub = pose(
+	{ scale: [1, 1.28, 1] },
+	{ duration: 0.72, delay: 0.05, times: [0, 0.32, 1], ease: ["easeInOut", springy] },
 );
-const hub = pose({ scale: [1, 2.2, 1] }, { duration: 0.6, times: [0, 0.3, 1], ease: [snap, springy] });
 
 export default createAnimatedIcon({
 	name: "fan",

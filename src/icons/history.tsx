@@ -1,9 +1,12 @@
 import { motion } from "motion/react";
 import { createAnimatedIcon } from "../createAnimatedIcon.tsx";
-import { pivot, pose, snap, springy } from "../helpers.ts";
+import { pivot, pose, springy } from "../helpers.ts";
 
-const rewind = pose({ rotate: [0, -360] }, { duration: 0.75, ease: springy, reset: true });
-const wind = pose({ rotate: [0, -18, 0] }, { duration: 0.75, times: [0, 0.2, 1], ease: [snap, springy] });
+const rewind = pose(
+	{ rotate: [0, -36, 0] },
+	{ duration: 0.72, delay: 0.05, times: [0, 0.32, 1], ease: ["easeInOut", springy] },
+);
+const wind = pose({ rotate: [0, -18, 0] }, { duration: 0.72, times: [0, 0.32, 1], ease: ["easeInOut", springy] });
 
 export default createAnimatedIcon({
 	name: "history",

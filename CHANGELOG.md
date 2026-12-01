@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.5
+
+- Calmer gears, clocks, loaders and refresh icons: `settings`, `cog`, `*-cog`, `refresh-*`, `rotate-*`, `loader*`,
+  `clock*`, `fan`, `globe`, `hourglass` and similar icons make a smooth partial turn or tilt instead of a fast 360°/720°
+  spin.
+- Removed the inverted-scale flip artifact (`scaleX`/`scaleY < 0`) left over from 0.2.4 on 30 icons (`book`, `shield`,
+  `contrast`, `person-standing`, currencies, etc.).
+- Tamed oversized slides, teleporting single chevrons and loud `ring` rotations (`menu`, `settings-2`, `sliders-*`,
+  `layers`, `database`, `columns-*`, `info`, `chevron-*`, `gauge`, `camera-off`, `mailbox`, `timer-off`).
+
 ## 0.2.4
 
 - Calmer scenes, closer to Telegram: every move is about 40 % smaller, `springy`, `ring` and `rubber` settle with a

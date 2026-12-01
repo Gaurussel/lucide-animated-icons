@@ -1,15 +1,18 @@
 import { motion } from "motion/react";
 import { createAnimatedIcon } from "../createAnimatedIcon.tsx";
-import { centered, pivot, pose, snap, springy } from "../helpers.ts";
+import { centered, pivot, pose, springy } from "../helpers.ts";
 
 const leap = pose(
-	{ y: [0, 0.6, -3, 0], rotate: [0, 0, 7.2, 0] },
-	{ duration: 0.72, times: [0, 0.12, 0.35, 1], ease: ["easeInOut", snap, springy] },
+	{ y: [0, -2.2, 0], rotate: [0, 7, 0] },
+	{ duration: 0.72, times: [0, 0.32, 1], ease: ["easeInOut", springy] },
 );
-const turn = pose({ scaleX: [1, -0.2, 1] }, { duration: 0.72, times: [0, 0.4, 1], ease: ["easeInOut", springy] });
+const turn = pose(
+	{ scaleX: [1, 0.86, 1] },
+	{ duration: 0.72, delay: 0.04, times: [0, 0.34, 1], ease: ["easeInOut", springy] },
+);
 const blink = pose(
-	{ scale: [1, 1, 1.9, 1] },
-	{ duration: 0.55, delay: 0.15, times: [0, 0.3, 0.45, 1], ease: ["easeInOut", snap, springy] },
+	{ scale: [1, 1.16, 1] },
+	{ duration: 0.68, delay: 0.08, times: [0, 0.34, 1], ease: ["easeInOut", springy] },
 );
 
 export default createAnimatedIcon({

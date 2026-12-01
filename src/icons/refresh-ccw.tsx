@@ -3,10 +3,7 @@ import { createAnimatedIcon } from "../createAnimatedIcon.tsx";
 import { pivot, pose, springy } from "../helpers.ts";
 
 const turn = (delay: number) =>
-	pose(
-		{ rotate: [0, 30, -360] },
-		{ duration: 0.65, delay, times: [0, 0.15, 1], ease: ["easeInOut", springy], reset: true },
-	);
+	pose({ rotate: [0, -40, 0] }, { duration: 0.72, delay, times: [0, 0.34, 1], ease: ["easeInOut", springy] });
 
 export default createAnimatedIcon({
 	name: "refresh-ccw",

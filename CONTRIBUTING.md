@@ -49,8 +49,7 @@
   symbol does its own thing (check redraws, plus nods, x strikes through, arrow flies out). Copy the scene of an existing relative.
 - 0.65–0.75 s per scene; give the final spring at least ~40 % of it, and avoid a large move on the first frame (a
   `snap` segment shorter than ~0.12 s jerks); keep it calm, like Telegram: translate up to ~4 units of the 24-unit viewBox (an exit can fly further while it
-  fades), scale 0.8–1.2, tilt up to ~20°. A full 360° turn only for things that rotate by meaning (clock hands, gears,
-  refresh, loaders); it ends with `reset: true`. Anything else tilts instead of spinning.
+  fades), scale 0.8–1.2, tilt or partial turn up to ~30–40° instead of a full 360° spin.
 - It must read at 16 px: measure it (below) and keep the score ≥ 0.25. The score under-rates rotations of symmetric
   shapes (`radar`, `radius`, a turning gear) — judge those by eye.
 

@@ -1,12 +1,12 @@
 import { motion } from "motion/react";
 import { createAnimatedIcon } from "../createAnimatedIcon.tsx";
-import { centered, pivot, pose, snap, springy } from "../helpers.ts";
+import { centered, pivot, pose, springy } from "../helpers.ts";
 
-const revolve = pose(
-	{ rotate: [0, -20, 360] },
-	{ duration: 0.75, times: [0, 0.15, 1], ease: ["easeInOut", springy], reset: true },
+const revolve = pose({ rotate: [0, 34, 0] }, { duration: 0.72, times: [0, 0.32, 1], ease: ["easeInOut", springy] });
+const core = pose(
+	{ scale: [1, 0.88, 1] },
+	{ duration: 0.72, delay: 0.05, times: [0, 0.32, 1], ease: ["easeInOut", springy] },
 );
-const core = pose({ scale: [1, 0.7, 1] }, { duration: 0.75, times: [0, 0.25, 1], ease: [snap, springy] });
 
 export default createAnimatedIcon({
 	name: "orbit",

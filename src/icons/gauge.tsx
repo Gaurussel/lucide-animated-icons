@@ -1,12 +1,12 @@
 import { motion } from "motion/react";
 import { createAnimatedIcon } from "../createAnimatedIcon.tsx";
-import { pivot, pose, ring, snap, springy } from "../helpers.ts";
+import { pivot, pose, springy } from "../helpers.ts";
 
-const sweep = pose({ rotate: [0, -66, 0] }, { duration: 0.75, times: [0, 0.3, 1], ease: ["easeInOut", ring] });
+const sweep = pose({ rotate: [0, -32, 0] }, { duration: 0.72, times: [0, 0.32, 1], ease: ["easeInOut", springy] });
 
 const body = pose(
-	{ y: [0, -2.4, 0], rotate: [0, -4.8, 0] },
-	{ duration: 0.7, times: [0, 0.28, 1], ease: [snap, springy] },
+	{ y: [0, -1.5, 0], rotate: [0, -4, 0] },
+	{ duration: 0.72, delay: 0.05, times: [0, 0.32, 1], ease: ["easeInOut", springy] },
 );
 
 export default createAnimatedIcon({

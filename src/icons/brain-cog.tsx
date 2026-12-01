@@ -3,8 +3,8 @@ import { createAnimatedIcon } from "../createAnimatedIcon.tsx";
 import { centered, pivot, pose, snap, springy } from "../helpers.ts";
 
 const turn = pose(
-	{ rotate: [0, -40, 360], scale: [1, 0.82, 1] },
-	{ duration: 0.75, times: [0, 0.2, 1], ease: ["easeInOut", springy], reset: true },
+	{ rotate: [0, 30, 0], scale: [1, 0.92, 1] },
+	{ duration: 0.72, times: [0, 0.32, 1], ease: ["easeInOut", springy] },
 );
 const ponder = pose(
 	{ y: [0, -1.8, 0], rotate: [0, 6, 0] },

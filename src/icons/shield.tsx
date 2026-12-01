@@ -1,14 +1,14 @@
 import { motion } from "motion/react";
 import { createAnimatedIcon } from "../createAnimatedIcon.tsx";
-import { centered, pivot, pose, ring, snap, springy } from "../helpers.ts";
+import { centered, pivot, pose, springy } from "../helpers.ts";
 
 const raise = pose(
-	{ y: [0, 0.9, -2.4, 0], rotate: [0, 3, -7.2, 0] },
-	{ duration: 0.72, times: [0, 0.15, 0.35, 1], ease: ["easeInOut", snap, ring] },
+	{ y: [0, -2, 0], rotate: [0, -6, 0] },
+	{ duration: 0.72, times: [0, 0.32, 1], ease: ["easeInOut", springy] },
 );
-const turn = pose(
-	{ scaleX: [1, 1, -0.2, 1] },
-	{ duration: 0.72, times: [0, 0.12, 0.42, 1], ease: ["easeInOut", "easeInOut", springy] },
+const swell = pose(
+	{ scale: [1, 1.06, 1] },
+	{ duration: 0.72, delay: 0.04, times: [0, 0.34, 1], ease: ["easeInOut", springy] },
 );
 
 export default createAnimatedIcon({
@@ -16,7 +16,7 @@ export default createAnimatedIcon({
 	render: (part) => (
 		<motion.g {...part(raise)} style={pivot(12, 22)}>
 			<motion.path
-				{...part(turn)}
+				{...part(swell)}
 				d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"
 				style={centered}
 			/>

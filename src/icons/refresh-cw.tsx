@@ -2,10 +2,7 @@ import { motion } from "motion/react";
 import { createAnimatedIcon } from "../createAnimatedIcon.tsx";
 import { centered, pose, springy } from "../helpers.ts";
 
-const turn = pose(
-	{ rotate: [0, -30, 360] },
-	{ duration: 0.7, times: [0, 0.15, 1], ease: ["easeInOut", springy], reset: true },
-);
+const turn = pose({ rotate: [0, 40, 0] }, { duration: 0.72, times: [0, 0.34, 1], ease: ["easeInOut", springy] });
 
 export default createAnimatedIcon({
 	name: "refresh-cw",

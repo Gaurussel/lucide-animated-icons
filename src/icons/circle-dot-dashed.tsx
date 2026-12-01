@@ -3,12 +3,12 @@ import { createAnimatedIcon } from "../createAnimatedIcon.tsx";
 import { centered, pose, snap, springy } from "../helpers.ts";
 
 const spin = pose(
-	{ rotate: [0, -45, 360], scale: [1, 0.88, 1] },
-	{ duration: 0.75, times: [0, 0.2, 1], ease: ["easeInOut", springy], reset: true },
+	{ rotate: [0, 28, 0], scale: [1, 0.94, 1] },
+	{ duration: 0.72, times: [0, 0.32, 1], ease: ["easeInOut", springy] },
 );
 const dot = pose(
-	{ scale: [1, 0.7, 2.2, 1] },
-	{ duration: 0.7, times: [0, 0.15, 0.35, 1], ease: ["easeInOut", snap, springy] },
+	{ scale: [1, 0.88, 1.28, 1] },
+	{ duration: 0.72, delay: 0.05, times: [0, 0.2, 0.42, 1], ease: ["easeInOut", snap, springy] },
 );
 
 export default createAnimatedIcon({

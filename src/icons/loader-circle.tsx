@@ -1,12 +1,12 @@
 import { motion } from "motion/react";
 import { createAnimatedIcon } from "../createAnimatedIcon.tsx";
-import { centered, pose, snap, springy } from "../helpers.ts";
+import { centered, pose, springy } from "../helpers.ts";
 
-const whirl = pose(
-	{ rotate: [0, -30, 360] },
-	{ duration: 0.75, times: [0, 0.18, 1], ease: ["easeInOut", springy], reset: true },
+const whirl = pose({ rotate: [0, 40, 0] }, { duration: 0.72, times: [0, 0.34, 1], ease: ["easeInOut", springy] });
+const chase = pose(
+	{ pathLength: [1, 0.5, 1] },
+	{ duration: 0.72, delay: 0.04, times: [0, 0.34, 1], ease: ["easeInOut", springy] },
 );
-const chase = pose({ pathLength: [1, 0.25, 1] }, { duration: 0.75, times: [0, 0.3, 1], ease: [snap, springy] });
 
 export default createAnimatedIcon({
 	name: "loader-circle",

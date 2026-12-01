@@ -1,14 +1,11 @@
 import { motion } from "motion/react";
 import { createAnimatedIcon } from "../createAnimatedIcon.tsx";
-import { pivot, pose, redraw, ring } from "../helpers.ts";
+import { pivot, pose, redraw, springy } from "../helpers.ts";
 
-const twist = pose(
-	{ scaleX: [1, -0.2, 1, 1] },
-	{ duration: 0.75, times: [0, 0.3, 0.5, 1], ease: ["easeInOut", "easeIn", "easeOut"] },
-);
+const twist = pose({ scaleX: [1, 0.86, 1] }, { duration: 0.72, times: [0, 0.32, 1], ease: ["easeInOut", springy] });
 const halt = pose(
-	{ rotate: [0, 0, -6, 0] },
-	{ duration: 0.75, times: [0, 0.5, 0.58, 1], ease: ["easeInOut", "easeOut", ring] },
+	{ rotate: [0, -6, 0] },
+	{ duration: 0.72, delay: 0.06, times: [0, 0.32, 1], ease: ["easeInOut", springy] },
 );
 
 export default createAnimatedIcon({
@@ -28,7 +25,7 @@ export default createAnimatedIcon({
 					<path d="M9 22c1.35-1.5 2.092-3 2.5-4.5L10 16" />
 				</motion.g>
 			</motion.g>
-			<motion.path {...part(redraw(0.3, 0.3))} d="m2 2 20 20" />
+			<motion.path {...part(redraw(0.18, 0.36))} d="m2 2 20 20" />
 		</>
 	),
 });

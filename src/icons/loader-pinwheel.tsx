@@ -1,12 +1,12 @@
 import { motion } from "motion/react";
 import { createAnimatedIcon } from "../createAnimatedIcon.tsx";
-import { centered, pivot, pose, snap, springy } from "../helpers.ts";
+import { centered, pivot, pose, springy } from "../helpers.ts";
 
-const whirl = pose(
-	{ rotate: [0, -40, 360] },
-	{ duration: 0.75, times: [0, 0.18, 1], ease: ["easeInOut", springy], reset: true },
+const whirl = pose({ rotate: [0, 36, 0] }, { duration: 0.72, times: [0, 0.34, 1], ease: ["easeInOut", springy] });
+const gust = pose(
+	{ scale: [1, 0.93, 1] },
+	{ duration: 0.72, delay: 0.05, times: [0, 0.32, 1], ease: ["easeInOut", springy] },
 );
-const gust = pose({ scale: [1, 0.91, 1] }, { duration: 0.75, times: [0, 0.18, 1], ease: [snap, springy] });
 
 export default createAnimatedIcon({
 	name: "loader-pinwheel",

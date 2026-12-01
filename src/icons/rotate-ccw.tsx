@@ -4,8 +4,8 @@ import { pivot, pose, springy } from "../helpers.ts";
 
 const turn = (delay: number) =>
 	pose(
-		{ rotate: [0, 30, -360], scale: [1, 0.91, 1] },
-		{ duration: 0.65, delay, times: [0, 0.15, 1], ease: ["easeInOut", springy], reset: true },
+		{ rotate: [0, -40, 0], scale: [1, 0.94, 1] },
+		{ duration: 0.72, delay, times: [0, 0.34, 1], ease: ["easeInOut", springy] },
 	);
 
 export default createAnimatedIcon({

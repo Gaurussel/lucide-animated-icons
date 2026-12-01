@@ -1,10 +1,16 @@
 import { motion } from "motion/react";
 import { createAnimatedIcon } from "../createAnimatedIcon.tsx";
-import { pivot, pose, ring, snap } from "../helpers.ts";
+import { pivot, pose, springy } from "../helpers.ts";
 
-const rattle = pose({ rotate: [0, -8.4, 0] }, { duration: 0.7, times: [0, 0.12, 1], ease: [snap, ring] });
-const bells = pose({ y: [0, -1.5, 0] }, { duration: 0.7, times: [0, 0.12, 1], ease: [snap, ring] });
-const hands = pose({ rotate: [0, 360] }, { duration: 0.7, ease: "easeInOut", reset: true });
+const rattle = pose({ rotate: [0, -6, 0] }, { duration: 0.72, times: [0, 0.28, 1], ease: ["easeInOut", springy] });
+const bells = pose(
+	{ y: [0, -1.2, 0] },
+	{ duration: 0.72, delay: 0.04, times: [0, 0.28, 1], ease: ["easeInOut", springy] },
+);
+const hands = pose(
+	{ rotate: [0, 36, 0] },
+	{ duration: 0.72, delay: 0.06, times: [0, 0.32, 1], ease: ["easeInOut", springy] },
+);
 
 export default createAnimatedIcon({
 	name: "alarm-clock",

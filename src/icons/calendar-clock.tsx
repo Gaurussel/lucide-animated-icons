@@ -1,16 +1,16 @@
 import { motion } from "motion/react";
 import { createAnimatedIcon } from "../createAnimatedIcon.tsx";
-import { pivot, pose, snap, springy } from "../helpers.ts";
+import { pivot, pose, springy } from "../helpers.ts";
 
 const flip = pose(
-	{ rotate: [0, -6, 0], y: [0, -1.2, 0] },
-	{ duration: 0.7, times: [0, 0.25, 1], ease: [snap, springy] },
+	{ rotate: [0, -5, 0], y: [0, -1.2, 0] },
+	{ duration: 0.72, times: [0, 0.3, 1], ease: ["easeInOut", springy] },
 );
 const rings = (delay: number) =>
-	pose({ y: [0, -1.8, 0] }, { duration: 0.6, delay, times: [0, 0.3, 1], ease: [snap, springy] });
+	pose({ y: [0, -1.5, 0] }, { duration: 0.68, delay, times: [0, 0.32, 1], ease: ["easeInOut", springy] });
 const tick = pose(
-	{ rotate: [0, -30, 360] },
-	{ duration: 0.75, times: [0, 0.2, 1], ease: ["easeInOut", springy], reset: true },
+	{ rotate: [0, 36, 0] },
+	{ duration: 0.72, delay: 0.05, times: [0, 0.32, 1], ease: ["easeInOut", springy] },
 );
 
 export default createAnimatedIcon({

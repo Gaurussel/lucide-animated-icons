@@ -1,18 +1,10 @@
 import { motion } from "motion/react";
 import { createAnimatedIcon } from "../createAnimatedIcon.tsx";
-import { pose, redraw, springy } from "../helpers.ts";
+import { pose, springy } from "../helpers.ts";
 
-const dash = (x: number, y: number) =>
-	pose(
-		{ x: [0, -x * 0.25, x, -x, 0], y: [0, -y * 0.25, y, -y, 0], opacity: [1, 1, 0, 0, 1] },
-		{ duration: 0.7, times: [0, 0.15, 0.32, 0.33, 1], ease: ["easeInOut", "easeIn", "easeInOut", springy] },
-	);
+const nudge = pose({ y: [0, 3, 0] }, { duration: 0.65, times: [0, 0.28, 1], ease: ["easeInOut", springy] });
 
 export default createAnimatedIcon({
 	name: "chevron-down",
-	render: (part) => (
-		<motion.g {...part(dash(0, 8))}>
-			<motion.path {...part(redraw(0.24, 0.45))} d="m6 9 6 6 6-6" />
-		</motion.g>
-	),
+	render: (part) => <motion.path {...part(nudge)} d="m6 9 6 6 6-6" />,
 });

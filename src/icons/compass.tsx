@@ -1,14 +1,14 @@
 import { motion } from "motion/react";
 import { createAnimatedIcon } from "../createAnimatedIcon.tsx";
-import { pivot, pose, ring, snap, springy } from "../helpers.ts";
+import { pivot, pose, springy } from "../helpers.ts";
 
 const seek = pose(
-	{ rotate: [0, -45, 360] },
-	{ duration: 0.75, times: [0, 0.2, 1], ease: ["easeInOut", springy], reset: true },
+	{ rotate: [0, -28, 12, 0] },
+	{ duration: 0.74, times: [0, 0.25, 0.48, 1], ease: ["easeInOut", "easeInOut", springy] },
 );
 const housing = pose(
-	{ scale: [1, 1, 1.06, 1], rotate: [0, 0, 4.8, 0] },
-	{ duration: 0.75, times: [0, 0.35, 0.48, 1], ease: ["easeInOut", snap, ring] },
+	{ scale: [1, 1.04, 1], rotate: [0, -4, 0] },
+	{ duration: 0.74, delay: 0.04, times: [0, 0.32, 1], ease: ["easeInOut", springy] },
 );
 
 export default createAnimatedIcon({

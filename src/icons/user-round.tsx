@@ -1,22 +1,22 @@
 import { motion } from "motion/react";
 import { createAnimatedIcon } from "../createAnimatedIcon.tsx";
-import { pose, snap, springy } from "../helpers.ts";
+import { pivot, pose, springy } from "../helpers.ts";
 
-const head = pose(
-	{ y: [0, 0.9, -2.4, 0], x: [0, 0, 0.3, 0] },
-	{ duration: 0.72, times: [0, 0.14, 0.32, 1], ease: ["easeInOut", snap, springy] },
+const person = pose(
+	{ y: [0, -1.5, 0], rotate: [0, -4, 0] },
+	{ duration: 0.7, times: [0, 0.3, 1], ease: ["easeInOut", springy] },
 );
-const shoulders = pose(
-	{ y: [0, 0, -1.2, 0] },
-	{ duration: 0.72, times: [0, 0.24, 0.38, 1], ease: ["easeInOut", snap, springy] },
+const head = pose(
+	{ rotate: [0, 10, 0] },
+	{ duration: 0.7, delay: 0.05, times: [0, 0.32, 1], ease: ["easeInOut", springy] },
 );
 
 export default createAnimatedIcon({
 	name: "user-round",
 	render: (part) => (
-		<>
-			<motion.path {...part(shoulders)} d="M20 21a8 8 0 0 0-16 0" />
-			<motion.circle {...part(head)} cx="12" cy="8" r="5" />
-		</>
+		<motion.g {...part(person)} style={pivot(12, 21)}>
+			<path d="M20 21a8 8 0 0 0-16 0" />
+			<motion.circle {...part(head)} cx="12" cy="8" r="5" style={pivot(12, 13)} />
+		</motion.g>
 	),
 });

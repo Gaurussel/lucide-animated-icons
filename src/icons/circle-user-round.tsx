@@ -1,20 +1,23 @@
 import { motion } from "motion/react";
 import { createAnimatedIcon } from "../createAnimatedIcon.tsx";
-import { edge, pose, snap, springy } from "../helpers.ts";
+import { centered, pivot, pose, springy } from "../helpers.ts";
 
-const nod = pose(
-	{ y: [0, -1.8, 0], rotate: [0, -9, 0] },
-	{ duration: 0.7, times: [0, 0.25, 1], ease: [snap, springy] },
+const badge = pose(
+	{ y: [0, -1.2, 0], rotate: [0, -6, 0] },
+	{ duration: 0.72, times: [0, 0.3, 1], ease: ["easeInOut", springy] },
 );
-const shoulders = pose({ y: [0, 0.9, 0] }, { duration: 0.65, times: [0, 0.25, 1], ease: [snap, springy] });
+const head = pose(
+	{ rotate: [0, 14, 0] },
+	{ duration: 0.72, delay: 0.05, times: [0, 0.32, 1], ease: ["easeInOut", springy] },
+);
 
 export default createAnimatedIcon({
 	name: "circle-user-round",
 	render: (part) => (
-		<>
-			<motion.path {...part(shoulders)} d="M18 20a6 6 0 0 0-12 0" />
-			<motion.circle {...part(nod)} cx="12" cy="10" r="4" style={edge(0.5, 1)} />
+		<motion.g {...part(badge)} style={centered}>
+			<path d="M18 20a6 6 0 0 0-12 0" />
+			<motion.circle {...part(head)} cx="12" cy="10" r="4" style={pivot(12, 14)} />
 			<circle cx="12" cy="12" r="10" />
-		</>
+		</motion.g>
 	),
 });

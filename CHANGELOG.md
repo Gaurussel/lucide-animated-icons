@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.6
+
+- Connected user icons: heads no longer detach from shoulders in `circle-user`, `circle-user-round`, `square-user*`,
+  `contact*`, `book-user`, `file-user`, `shield-user`, `id-card`, `user*` and `users*`. Instead, the figure moves
+  together and the head tilts gently on the neck.
+
 ## 0.2.5
 
 - Calmer gears, clocks, loaders and refresh icons: `settings`, `cog`, `*-cog`, `refresh-*`, `rotate-*`, `loader*`,

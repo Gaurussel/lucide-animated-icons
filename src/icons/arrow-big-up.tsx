@@ -1,23 +1,13 @@
 import { motion } from "motion/react";
 import { createAnimatedIcon } from "../createAnimatedIcon.tsx";
-import { centered, pose, redraw, rubber, snap, springy } from "../helpers.ts";
+import { pose, snap, springy } from "../helpers.ts";
 
-const dash = pose(
-	{ y: [0, 2, -10, 8, 0], opacity: [1, 1, 0, 0, 1] },
-	{ duration: 0.65, times: [0, 0.15, 0.35, 0.36, 1], ease: ["easeInOut", "easeIn", "easeInOut", springy] },
-);
-const settle = pose(
-	{ rotate: [0, 0, -6, 0] },
-	{ duration: 0.72, times: [0, 0.45, 0.55, 1], ease: ["easeInOut", snap, rubber] },
+const nudge = pose(
+	{ y: [0, 0.8, -3, 0] },
+	{ duration: 0.68, times: [0, 0.14, 0.34, 1], ease: ["easeInOut", snap, springy] },
 );
 
 export default createAnimatedIcon({
 	name: "arrow-big-up",
-	render: (part) => (
-		<motion.g {...part(settle)} style={centered}>
-			<motion.g {...part(dash)}>
-				<motion.path {...part(redraw(0.23, 0.42))} d="M9 18v-6H5l7-7 7 7h-4v6H9z" />
-			</motion.g>
-		</motion.g>
-	),
+	render: (part) => <motion.path {...part(nudge)} d="M9 18v-6H5l7-7 7 7h-4v6H9z" />,
 });

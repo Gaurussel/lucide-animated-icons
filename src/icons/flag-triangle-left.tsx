@@ -1,17 +1,10 @@
 import { motion } from "motion/react";
 import { createAnimatedIcon } from "../createAnimatedIcon.tsx";
-import { pivot, pose, redraw, ring, snap } from "../helpers.ts";
+import { pivot, pose, ring, snap } from "../helpers.ts";
 
-const flap = pose(
-	{ rotate: [0, 0, 6, 0] },
-	{ duration: 0.75, times: [0, 0.42, 0.52, 1], ease: ["easeInOut", snap, ring] },
-);
+const flap = pose({ rotate: [0, 9, 0] }, { duration: 0.72, times: [0, 0.28, 1], ease: [snap, ring] });
 
 export default createAnimatedIcon({
 	name: "flag-triangle-left",
-	render: (part) => (
-		<motion.g {...part(flap)} style={pivot(17, 22)}>
-			<motion.path {...part(redraw(0, 0.45))} d="M17 22V2L7 7l10 5" />
-		</motion.g>
-	),
+	render: (part) => <motion.path {...part(flap)} d="M17 22V2L7 7l10 5" style={pivot(17, 22)} />,
 });

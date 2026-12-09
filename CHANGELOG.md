@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.7
+
+- Single-motion icons instead of overlapping movement + stroke `redraw`: removed redundant outline `redraw` on 53
+  physical/object/tool icons (`pen`, `square-pen`, `eraser`, `highlighter`, `paintbrush`, `feather`, `heart`,
+  `bookmark`, `play`, `wrench`, `folder-open`, `headphones`, `message-circle`, `message-square`, `paperclip`, `flame`,
+  `cloud`, `droplet`, `zap`, `arrow-big-*`, geometric shapes, etc.) and fixed delayed starts and opacity teleports.
+- Unified writing/scrubbing pace across the entire pen, pencil, eraser and feather family (`0.75s`, calm 4-keyframe
+  motion matching `highlighter`).
+- Smooth stroke drawing on 8 pure-stroke icons (`activity`, `audio-waveform`, `check`, `infinity`, `radical`, `sigma`,
+  `slash`, `tally-1`) using `draw` instead of abrupt 1-frame `redraw` disappearance.
+
 ## 0.2.6
 
 - Connected user icons: heads no longer detach from shoulders in `circle-user`, `circle-user-round`, `square-user*`,

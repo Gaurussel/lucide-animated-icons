@@ -3,8 +3,8 @@ import { createAnimatedIcon } from "../createAnimatedIcon.tsx";
 import { centered, pivot, pose, snap, springy } from "../helpers.ts";
 
 const scribble = pose(
-	{ x: [0, -1.2, 1.2, -0.6, 0], y: [0, -0.6, 0.6, 0, 0], rotate: [0, -7.2, 4.8, -3.6, 0] },
-	{ duration: 0.7, times: [0, 0.15, 0.3, 0.45, 1], ease: ["easeInOut", "easeInOut", "easeInOut", springy] },
+	{ x: [0, -1.4, 1.4, 0], y: [0, -0.6, 0.6, 0], rotate: [0, -6, 4.8, 0] },
+	{ duration: 0.75, times: [0, 0.15, 0.4, 1], ease: ["easeInOut", "easeInOut", springy] },
 );
 const dot = pose(
 	{ y: [0, -1.8, 0], scale: [1, 1.18, 1] },

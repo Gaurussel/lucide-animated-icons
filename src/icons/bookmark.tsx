@@ -1,6 +1,6 @@
 import { motion } from "motion/react";
 import { createAnimatedIcon } from "../createAnimatedIcon.tsx";
-import { pivot, pose, redraw, ring, snap, springy } from "../helpers.ts";
+import { pivot, pose, ring, snap, springy } from "../helpers.ts";
 
 const pull = pose(
 	{ y: [0, 0.6, -3, 0] },
@@ -16,7 +16,7 @@ export default createAnimatedIcon({
 	render: (part) => (
 		<motion.g {...part(pull)}>
 			<motion.g {...part(flutter)} style={pivot(12, 3)}>
-				<motion.path {...part(redraw(0.08, 0.5))} d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+				<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
 			</motion.g>
 		</motion.g>
 	),
